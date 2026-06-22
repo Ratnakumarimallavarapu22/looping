@@ -1,0 +1,23 @@
+#E-commerce discount calculator
+cart_value = float(input("Enter cart value: "))
+premium = input("premium member (yes/no): ")
+discount = 0
+if cart_value > 5000:
+    discount = cart_value *0.25
+elif cart_value > 3000:
+    discount = cart_value * 0.15
+elif cart_value > 1000:
+    discount = cart_value * 0.10
+else:
+    discount = 0
+
+if premium.lower() == "yes":
+    discount += cart_value * 0.05
+
+amount_after_discount = cart_value - discount
+
+gst = amount_after_discount * 0.18
+final_amount = amount_after_discount + gst
+print("discount applied =", discount)
+print("gst =", gst)
+print("final amount =", final_amount)
